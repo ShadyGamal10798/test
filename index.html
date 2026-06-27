@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Hagar 🐥</title>
+
+  <style>
+    :root {
+      --yellow: #ffd84d;
+      --yellow-dark: #d9a90f;
+      --blue: #9ad7ff;
+      --text: #2f2f2f;
+      --muted: #687386;
+      --card: rgba(255, 255, 255, 0.9);
+      --shadow: 0 24px 60px rgba(65, 82, 103, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 12%, rgba(255, 255, 255, 0.95) 0 8%, transparent 25%),
+        radial-gradient(circle at 90% 14%, rgba(154, 215, 255, 0.8) 0 9%, transparent 26%),
+        radial-gradient(circle at 70% 92%, rgba(255, 216, 77, 0.6) 0 12%, transparent 30%),
+        linear-gradient(155deg, #fff7bd 0%, #dff6ff 48%, #fff1d6 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .duck-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .duck-sticker {
+      position: absolute;
+      opacity: 0.16;
+      animation: floatingDuck linear infinite;
+      user-select: none;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.05));
+    }
+
+    @keyframes floatingDuck {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-18px) rotate(7deg);
+      }
+
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+    }
+
+    .screen {
+      min-height: 100vh;
+      min-height: 100svh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 216, 77, 0.55);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      padding: 24px 18px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: cardEnter 0.55s ease both;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      left: -70px;
+      top: -80px;
+      background: radial-gradient(circle, rgba(255, 216, 77, 0.35), transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -90px;
+      bottom: -100px;
+      background: radial-gradient(circle, rgba(154, 215, 255, 0.35), transparent 68%);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes cardEnter {
+      from {
+        transform: translateY(14px) scale(0.96);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: #fff9db;
+      color: #7b6111;
+      border: 1px dashed rgba(217, 169, 15, 0.7);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    h1,
+    h2 {
+      margin: 10px 0 10px;
+      line-height: 1.45;
+      color: #2d2d2d;
+    }
+
+    h1 {
+      font-size: 28px;
+    }
+
+    h2 {
+      font-size: 27px;
+    }
+
+    .subtitle {
+      margin: 0 auto 18px;
+      max-width: 390px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 16px;
+      white-space: pre-line;
+      min-height: 58px;
+    }
+
+    .typing {
+      border-left: 2px solid rgba(47, 47, 47, 0.45);
+      animation: caretBlink 0.75s step-end infinite;
+    }
+
+    @keyframes caretBlink {
+      50% {
+        border-color: transparent;
+      }
+    }
+
+    .duck-stage {
+      width: 160px;
+      height: 126px;
+      margin: 0 auto 12px;
+      position: relative;
+    }
+
+    .duck {
+      width: 135px;
+      height: 98px;
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      animation: duckBounce 1.6s ease-in-out infinite;
+    }
+
+    @keyframes duckBounce {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0) rotate(-2deg);
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(-7px) rotate(2deg);
+      }
+    }
+
+    .duck-body {
+      position: absolute;
+      width: 106px;
+      height: 74px;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(145deg, #ffe98a, #ffd84d 70%, #f7be1d);
+      border-radius: 55% 48% 44% 52%;
+      box-shadow:
+        inset 0 10px 18px rgba(255, 255, 255, 0.35),
+        0 15px 24px rgba(217, 169, 15, 0.22);
+    }
+
+    .duck-head {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      left: 0;
+      top: 5px;
+      background: linear-gradient(145deg, #fff0a6, #ffd84d 70%);
+      border-radius: 50%;
+      box-shadow: inset 0 8px 14px rgba(255,255,255,0.4);
+    }
+
+    .duck-eye {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      left: 18px;
+      top: 19px;
+      background: #2f2f2f;
+      border-radius: 50%;
+      animation: duckBlink 4.5s infinite;
+    }
+
+    @keyframes duckBlink {
+      0%, 92%, 100% {
+        transform: scaleY(1);
+      }
+
+      95% {
+        transform: scaleY(0.1);
+      }
+    }
+
+    .duck-cheek {
+      position: absolute;
+      width: 12px;
+      height: 8px;
+      left: 30px;
+      top: 32px;
+      background: rgba(255, 142, 161, 0.55);
+      border-radius: 50%;
+    }
+
+    .duck-beak {
+      position: absolute;
+      left: -23px;
+      top: 26px;
+      width: 33px;
+      height: 17px;
+      background: linear-gradient(180deg, #ffb04f, #ff922b);
+      border-radius: 60% 20% 20% 60%;
+      transform: rotate(-4deg);
+    }
+
+    .duck-wing {
+      position: absolute;
+      width: 42px;
+      height: 35px;
+      right: 30px;
+      bottom: 23px;
+      background: rgba(243, 181, 23, 0.72);
+      border-radius: 55% 45% 55% 45%;
+      transform-origin: top right;
+      animation: wingWave 1.2s ease-in-out infinite;
+    }
+
+    @keyframes wingWave {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+
+      50% {
+        transform: rotate(-12deg);
+      }
+    }
+
+    .duck-tail {
+      position: absolute;
+      right: -15px;
+      bottom: 38px;
+      width: 30px;
+      height: 24px;
+      background: #ffd84d;
+      clip-path: polygon(0 50%, 100% 0, 72% 50%, 100% 100%);
+    }
+
+    .duck-water {
+      position: absolute;
+      left: 50%;
+      bottom: -3px;
+      width: 155px;
+      height: 20px;
+      transform: translateX(-50%);
+      background: rgba(154, 215, 255, 0.42);
+      border-radius: 50%;
+      animation: waterPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes waterPulse {
+      0%, 100% {
+        transform: translateX(-50%) scaleX(1);
+        opacity: 0.7;
+      }
+
+      50% {
+        transform: translateX(-50%) scaleX(1.08);
+        opacity: 1;
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 18px;
+      animation: sparkle 1.8s ease-in-out infinite;
+    }
+
+    .sparkle.one {
+      top: 10px;
+      right: 7px;
+    }
+
+    .sparkle.two {
+      top: 41px;
+      right: 0;
+      animation-delay: 0.5s;
+    }
+
+    .sparkle.three {
+      top: 4px;
+      left: 17px;
+      animation-delay: 0.9s;
+    }
+
+    @keyframes sparkle {
+      0%, 100% {
+        transform: scale(0.7) rotate(0deg);
+        opacity: 0.45;
+      }
+
+      50% {
+        transform: scale(1.15) rotate(12deg);
+        opacity: 1;
+      }
+    }
+
+    .gif {
+      width: 190px;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 26px;
+      margin: 6px auto 16px;
+      display: block;
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 16px 32px rgba(65, 82, 103, 0.16);
+      background: white;
+    }
+
+    .bubble {
+      margin: 0 auto 18px;
+      background: #ffffff;
+      border: 2px solid rgba(154, 215, 255, 0.62);
+      border-radius: 24px;
+      padding: 14px 14px;
+      max-width: 400px;
+      color: #51606d;
+      font-size: 14px;
+      line-height: 1.9;
+      min-height: 70px;
+      box-shadow: 0 12px 30px rgba(103, 189, 247, 0.10);
+      white-space: pre-line;
+    }
+
+    .buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-height: 100px;
+      margin-top: 4px;
+      position: relative;
+    }
+
+    button,
+    .whatsapp {
+      border: 0;
+      outline: 0;
+      font-family: inherit;
+      font-weight: bold;
+      border-radius: 999px;
+      padding: 14px 22px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        transform 0.22s ease,
+        opacity 0.22s ease,
+        background 0.22s ease,
+        box-shadow 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .start-btn {
+      width: 100%;
+      max-width: 310px;
+      margin-top: 12px;
+      background: linear-gradient(180deg, #ffe98a, #ffd84d);
+      color: #614e09;
+      font-size: 17px;
+      box-shadow: 0 14px 30px rgba(217, 169, 15, 0.22);
+    }
+
+    .start-btn:active,
+    #yesBtn:active,
+    #noBtn:active,
+    .whatsapp:active {
+      transform: scale(0.96);
+    }
+
+    #yesBtn {
+      min-width: 128px;
+      background: linear-gradient(180deg, #ffe98a, #ffd84d);
+      color: #5c4a07;
+      font-size: 18px;
+      box-shadow: 0 12px 24px rgba(217, 169, 15, 0.25);
+      transform-origin: center;
+      z-index: 3;
+    }
+
+    #noBtn {
+      min-width: 110px;
+      background: linear-gradient(180deg, #e5f6ff, #bfe8ff);
+      color: #25506b;
+      font-size: 17px;
+      box-shadow: 0 12px 24px rgba(103, 189, 247, 0.18);
+      transform-origin: center;
+      z-index: 4;
+    }
+
+    .wiggle {
+      animation: wiggle 0.28s ease;
+    }
+
+    @keyframes wiggle {
+      0% {
+        translate: 0 0;
+      }
+
+      25% {
+        translate: -4px 0;
+      }
+
+      50% {
+        translate: 4px 0;
+      }
+
+      75% {
+        translate: -3px 0;
+      }
+
+      100% {
+        translate: 0 0;
+      }
+    }
+
+    .counter {
+      min-height: 22px;
+      margin-top: 7px;
+      font-size: 13px;
+      color: #8491a3;
+    }
+
+    .date-card {
+      margin-top: 18px;
+      background: linear-gradient(180deg, #fffdf1, #fff8d9);
+      border: 2px dashed rgba(217, 169, 15, 0.72);
+      border-radius: 24px;
+      padding: 16px 16px;
+      text-align: right;
+      line-height: 2;
+      color: #504932;
+      font-size: 15px;
+      box-shadow: 0 12px 28px rgba(217, 169, 15, 0.10);
+    }
+
+    .whatsapp {
+      margin-top: 18px;
+      width: 100%;
+      background: linear-gradient(180deg, #43d97a, #25D366);
+      color: #ffffff;
+      font-size: 16px;
+      padding: 15px 18px;
+      box-shadow: 0 14px 26px rgba(37, 211, 102, 0.22);
+    }
+
+    .mini-ducks {
+      margin-top: 14px;
+      font-size: 23px;
+      letter-spacing: 5px;
+      opacity: 0.92;
+    }
+
+    .small {
+      font-size: 13px;
+      color: #8290a0;
+      line-height: 1.8;
+      margin: 10px auto 0;
+      max-width: 360px;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -22px;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      z-index: 999;
+      animation: confettiFall 3.5s linear forwards;
+      pointer-events: none;
+    }
+
+    .duck-confetti {
+      position: fixed;
+      top: -40px;
+      z-index: 999;
+      font-size: 22px;
+      animation: duckFall 4.3s linear forwards;
+      pointer-events: none;
+    }
+
+    .balloon {
+      position: fixed;
+      bottom: -70px;
+      z-index: 999;
+      font-size: 42px;
+      animation: balloonRise 5.4s ease-in forwards;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 14px rgba(0,0,0,0.12));
+    }
+
+    .pop-ring {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border: 4px solid var(--yellow);
+      border-radius: 50%;
+      z-index: 1000;
+      transform: translate(-50%, -50%);
+      animation: popRing 0.85s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .pop-ring.blue {
+      border-color: var(--blue);
+      animation-delay: 0.08s;
+    }
+
+    .pop-ring.pink {
+      border-color: #ff9cc2;
+      animation-delay: 0.16s;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(112vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes duckFall {
+      to {
+        transform: translateY(112vh) rotate(24deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes balloonRise {
+      0% {
+        transform: translateY(0) rotate(-4deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-120vh) rotate(8deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes popRing {
+      0% {
+        width: 18px;
+        height: 18px;
+        opacity: 1;
+      }
+
+      100% {
+        width: 360px;
+        height: 360px;
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .screen {
+        padding: 14px;
+      }
+
+      .card {
+        border-radius: 28px;
+        padding: 20px 14px 20px;
+      }
+
+      .duck-stage {
+        width: 150px;
+        height: 118px;
+        margin-bottom: 10px;
+      }
+
+      .gif {
+        width: 170px;
+        height: 170px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      .subtitle {
+        font-size: 15px;
+        line-height: 1.85;
+      }
+
+      .bubble {
+        font-size: 13px;
+        min-height: 72px;
+      }
+
+      .buttons {
+        min-height: 96px;
+        gap: 12px;
+      }
+
+      #yesBtn,
+      #noBtn {
+        padding: 13px 19px;
+      }
+
+      .date-card {
+        font-size: 14px;
+      }
+
+      .whatsapp {
+        font-size: 15px;
+      }
+
+      .balloon {
+        font-size: 34px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .card {
+        max-width: 560px;
+        padding: 28px 24px 26px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .subtitle {
+        font-size: 17px;
+      }
+
+      .gif {
+        width: 205px;
+        height: 205px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="duck-bg" id="duckBg"></div>
+
+  <section class="screen" id="welcomeScreen">
+    <div class="card">
+      <div class="brand-pill">🐥 بطوطة جاهزة للسؤال</div>
+
+      <div class="duck-stage">
+        <span class="sparkle one">✨</span>
+        <span class="sparkle two">💛</span>
+        <span class="sparkle three">🫧</span>
+
+        <div class="duck-water"></div>
+
+        <div class="duck">
+          <div class="duck-tail"></div>
+          <div class="duck-body">
+            <div class="duck-wing"></div>
+          </div>
+          <div class="duck-head">
+            <div class="duck-eye"></div>
+            <div class="duck-cheek"></div>
+            <div class="duck-beak"></div>
+          </div>
+        </div>
+      </div>
+
+      <h1>يا هاجر… البط الأصفر حضّرلك سؤال كيوت</h1>
+
+      <p class="subtitle">
+        خدي نفس صغير…
+        واضغطي الزرار، السؤال جاي في طريقه 🐥
+      </p>
+
+      <button class="start-btn" id="startBtn">
+        افتحي السؤال 💛
+      </button>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="mainScreen">
+    <div class="card">
+      <div class="brand-pill" id="duckBadge">بطوطة فريق الـ Yes 💛</div>
+
+      <div class="duck-stage">
+        <span class="sparkle one">✨</span>
+        <span class="sparkle two">💛</span>
+        <span class="sparkle three">🫧</span>
+
+        <div class="duck-water"></div>
+
+        <div class="duck">
+          <div class="duck-tail"></div>
+          <div class="duck-body">
+            <div class="duck-wing"></div>
+          </div>
+          <div class="duck-head">
+            <div class="duck-eye"></div>
+            <div class="duck-cheek"></div>
+            <div class="duck-beak"></div>
+          </div>
+        </div>
+      </div>
+
+      <img
+        class="gif"
+        id="mainGif"
+        src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif"
+        alt="funny gif"
+      />
+
+      <h1 id="question"></h1>
+
+      <p class="subtitle" id="message"></p>
+
+      <div class="bubble" id="speechBubble"></div>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes 💛</button>
+        <button id="noBtn">No 🙈</button>
+      </div>
+
+      <div class="counter" id="counter"></div>
+
+      <div class="mini-ducks">🐥 🫧 🐥 ✨ 🐥</div>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="successScreen">
+    <div class="card">
+      <div class="brand-pill">فرقعة موافقة بطوطية 🎈</div>
+
+      <div class="duck-stage">
+        <span class="sparkle one">✨</span>
+        <span class="sparkle two">💛</span>
+        <span class="sparkle three">🫧</span>
+
+        <div class="duck-water"></div>
+
+        <div class="duck">
+          <div class="duck-tail"></div>
+          <div class="duck-body">
+            <div class="duck-wing"></div>
+          </div>
+          <div class="duck-head">
+            <div class="duck-eye"></div>
+            <div class="duck-cheek"></div>
+            <div class="duck-beak"></div>
+          </div>
+        </div>
+      </div>
+
+      <img
+        class="gif"
+        src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+        alt="happy celebration gif"
+      />
+
+      <h2>كنت عارف إن البط هيوافق 😌💛</h2>
+
+      <p class="subtitle">
+        أشطر بنوتة اختارت الإجابة اللي قلبي كان مستنيها…
+        والبط الأصفر عامل احتفال مخصوص لهَاجر 🎈🐥
+      </p>
+
+      <div class="date-card">
+        <strong>الخطة البطوطية 💛</strong><br>
+        قهوة + تمشية + ضحك كتير + شوية بطوط<br>
+        الحالة: هاجر قالت Yes والبط فرحان جدًا<br>
+        التقييم: اختيار ممتاز من بنت ألطف من كل البطوط
+      </div>
+
+      <a class="whatsapp" id="whatsappLink" target="_blank">
+        تمام يا شادي، البط وافق 😂💛
+      </a>
+
+      <div class="mini-ducks">🎈 🐥 💛 🐥 🎈</div>
+    </div>
+  </section>
+
+  <script>
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const mainScreen = document.getElementById("mainScreen");
+    const successScreen = document.getElementById("successScreen");
+
+    const startBtn = document.getElementById("startBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    const question = document.getElementById("question");
+    const message = document.getElementById("message");
+    const speechBubble = document.getElementById("speechBubble");
+    const mainGif = document.getElementById("mainGif");
+    const duckBadge = document.getElementById("duckBadge");
+    const counter = document.getElementById("counter");
+    const whatsappLink = document.getElementById("whatsappLink");
+    const duckBg = document.getElementById("duckBg");
+
+    const myWhatsappNumber = "201009026358";
+    const whatsappMessage = "تمام يا شادي 😂💛 البط وافق وهاجر قالت Yes";
+    whatsappLink.href = `https://wa.me/${myWhatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    let noClicks = 0;
+    let yesScale = 1;
+    let noScale = 1;
+
+    let typingTimers = [];
+    let renderId = 0;
+
+    const initialStep = {
+      title: "يا هاجر… عندي سؤال كيوت جدًا",
+      text: "ينفع ننزل ديت؟ ☕\nالإجابة الصح واضحة، بس هديكي حرية شكلية 😌",
+      bubble: "بصراحة… أنا شايفك لطيفة جدًا، والبطوط هنا موافقين على الفكرة من قبل ما أسأل 🐥",
+      gif: "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif",
+      badge: "بطوطة فريق الـ Yes 💛"
+    };
+
+    const noSteps = [
+      {
+        title: "No؟ اختيار جريء بصراحة 😌",
+        text: "بس واضح إن البط الأصفر عنده رأي تاني.",
+        bubble: "البط شايف إن الـ Yes لايق على الموقف أكتر.",
+        gif: "https://media.giphy.com/media/ISOckXUybVfQ4/giphy.gif",
+        badge: "بطوطة بتراجع القرار"
+      },
+      {
+        title: "تمام… بس خلينا نعيد التصويت 😎",
+        text: "أحيانًا أول إجابة بتبقى مجرد تسخين.",
+        bubble: "اللجنة البطوطية قررت إننا ندي فرصة تانية للقرار الصح.",
+        gif: "https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif",
+        badge: "إعادة تصويت بطوطية"
+      },
+      {
+        title: "طب قهوة بشكل مبدئي؟ ☕",
+        text: "مش هنكبر الموضوع… قهوة لطيفة وخروج كيوت.",
+        bubble: "اقتراح عملي جدًا، والبط شايفه مقنع.",
+        gif: "https://media.giphy.com/media/L95W4wv8nnb9K/giphy.gif",
+        badge: "اقتراح بطوطي منطقي"
+      },
+      {
+        title: "أنا شايفك بنت عسولة 😌",
+        text: "والخروجة دي هتبقى لايقة على العسولية دي.",
+        bubble: "البط مقتنع إن الموضوع هيطلع لطيف جدًا.",
+        gif: "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif",
+        badge: "بطوطة مؤمنة بالخطة"
+      },
+      {
+        title: "زرار الـ No بدأ يصغر من نفسه",
+        text: "واضح إنه مش واثق في موقفه قوي.",
+        bubble: "في المقابل، زرار Yes شكله بيكسب ثقة زيادة.",
+        gif: "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+        badge: "موازين القوى اتغيرت"
+      },
+      {
+        title: "الـ Yes داخل بقوة دلوقتي 😂",
+        text: "القرار بقى شبه واضح من غير ما نقول أسماء.",
+        bubble: "البط واقف في صف الاختيار اللطيف.",
+        gif: "https://media.giphy.com/media/BEob5qwFkSJ7G/giphy.gif",
+        badge: "Yes بيقرب من الفوز"
+      },
+      {
+        title: "الـ No انسحب بشياكة 😌",
+        text: "ساب الساحة للقرار الأجمل والألطف.",
+        bubble: "النتيجة شبه محسومة… والبط مبسوط جدًا.",
+        gif: "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",
+        badge: "اعتماد النتيجة البطوطية"
+      }
+    ];
+
+    function clearTyping() {
+      typingTimers.forEach(timer => clearInterval(timer));
+      typingTimers = [];
+      question.classList.remove("typing");
+      message.classList.remove("typing");
+      speechBubble.classList.remove("typing");
+    }
+
+    function typeInto(element, text, speed = 18) {
+      return new Promise(resolve => {
+        element.textContent = "";
+        element.classList.add("typing");
+
+        let i = 0;
+
+        const timer = setInterval(() => {
+          if (i >= text.length) {
+            clearInterval(timer);
+            element.classList.remove("typing");
+            resolve();
+            return;
+          }
+
+          element.textContent += text.charAt(i);
+          i++;
+        }, speed);
+
+        typingTimers.push(timer);
+      });
+    }
+
+    async function renderStep(step) {
+      const currentRender = ++renderId;
+
+      clearTyping();
+
+      mainGif.src = step.gif;
+      duckBadge.textContent = step.badge;
+
+      await typeInto(question, step.title, 22);
+      if (currentRender !== renderId) return;
+
+      await typeInto(message, step.text, 14);
+      if (currentRender !== renderId) return;
+
+      await typeInto(speechBubble, step.bubble, 13);
+    }
+
+    function createDuckBackground() {
+      const items = ["🐥", "🦆", "💛", "✨", "🫧"];
+      const total = window.innerWidth < 600 ? 18 : 30;
+
+      duckBg.innerHTML = "";
+
+      for (let i = 0; i < total; i++) {
+        const sticker = document.createElement("span");
+        sticker.className = "duck-sticker";
+        sticker.textContent = items[Math.floor(Math.random() * items.length)];
+        sticker.style.left = Math.random() * 100 + "vw";
+        sticker.style.top = Math.random() * 100 + "vh";
+        sticker.style.fontSize = 16 + Math.random() * 24 + "px";
+        sticker.style.animationDuration = 4 + Math.random() * 7 + "s";
+        sticker.style.animationDelay = Math.random() * 3 + "s";
+        sticker.style.opacity = (0.1 + Math.random() * 0.12).toFixed(2);
+        duckBg.appendChild(sticker);
+      }
+    }
+
+    function updateNoButtonTransform() {
+      const finalScale = Math.max(noScale, 0.08);
+      const rotate = noClicks % 2 === 0 ? -4 : 4;
+
+      noBtn.style.transform = `scale(${finalScale}) rotate(${rotate}deg)`;
+      noBtn.style.opacity = Math.max(0.15, noScale).toString();
+
+      noBtn.classList.remove("wiggle");
+      void noBtn.offsetWidth;
+      noBtn.classList.add("wiggle");
+    }
+
+    noBtn.addEventListener("click", () => {
+      noClicks++;
+
+      const currentStep = noSteps[Math.min(noClicks - 1, noSteps.length - 1)];
+      renderStep(currentStep);
+
+      yesScale += 0.18;
+      noScale -= 0.14;
+
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      updateNoButtonTransform();
+
+      counter.textContent = `جولة التصويت رقم: ${noClicks}`;
+
+      if (noClicks >= 6) {
+        noBtn.style.pointerEvents = "none";
+        noBtn.style.opacity = "0";
+        noBtn.style.transform = "scale(0)";
+        yesBtn.textContent = "Yes وخلاص بقى 😂💛";
+        counter.textContent = "زرار الـ No انسحب بشياكة من المنافسة.";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      renderId++;
+      clearTyping();
+
+      mainScreen.classList.add("hidden");
+      successScreen.classList.remove("hidden");
+
+      launchCelebration();
+    });
+
+    startBtn.addEventListener("click", () => {
+      welcomeScreen.classList.add("hidden");
+      mainScreen.classList.remove("hidden");
+
+      renderStep(initialStep);
+    });
+
+    function launchCelebration() {
+      createPopRings();
+      launchConfetti();
+      launchBalloons();
+    }
+
+    function createPopRings() {
+      const classes = ["", "blue", "pink"];
+
+      classes.forEach(className => {
+        const ring = document.createElement("div");
+        ring.className = `pop-ring ${className}`;
+        document.body.appendChild(ring);
+
+        setTimeout(() => ring.remove(), 1100);
+      });
+    }
+
+    function launchConfetti() {
+      const colors = ["#ffd84d", "#9ad7ff", "#ffb7d5", "#8be28b", "#ffffff"];
+
+      for (let i = 0; i < 95; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = Math.random() * 1.2 + "s";
+        piece.style.width = 8 + Math.random() * 8 + "px";
+        piece.style.height = 8 + Math.random() * 8 + "px";
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 4300);
+      }
+
+      for (let i = 0; i < 25; i++) {
+        const duck = document.createElement("div");
+        duck.className = "duck-confetti";
+        duck.textContent = i % 2 === 0 ? "🐥" : "💛";
+        duck.style.left = Math.random() * 100 + "vw";
+        duck.style.animationDelay = Math.random() * 1.4 + "s";
+        duck.style.fontSize = 18 + Math.random() * 14 + "px";
+        document.body.appendChild(duck);
+
+        setTimeout(() => duck.remove(), 4600);
+      }
+    }
+
+    function launchBalloons() {
+      const balloons = ["🎈", "🎈", "💛", "🐥", "🎈", "✨"];
+
+      for (let i = 0; i < 22; i++) {
+        const balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.textContent = balloons[Math.floor(Math.random() * balloons.length)];
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.animationDelay = Math.random() * 1.5 + "s";
+        balloon.style.fontSize = 30 + Math.random() * 24 + "px";
+        document.body.appendChild(balloon);
+
+        setTimeout(() => balloon.remove(), 6200);
+      }
+    }
+
+    createDuckBackground();
+
+    window.addEventListener("resize", createDuckBackground);
+  </script>
+</body>
+</html>
